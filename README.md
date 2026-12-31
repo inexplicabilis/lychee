@@ -49,7 +49,40 @@ python gguf_to_lychee.py --input model.gguf --output model.lychee --profile bala
 python -m lychee.cli inspect model.lychee
 ```
 
-### 2. Talk to a `.lychee` model in Python
+### 2. Melt (Merge) Multiple `.lychee` Models into One
+
+Combine weights from two or more compatible `.lychee` models (Dense, MoE, Mamba/SSM, or Hybrid) into a single `.lychee` file using **`linear`**, **`slerp`**, **`task_arithmetic`**, **`ties`**, **`dare_linear`**, or **`dare_ties`**:
+
+```bash
+# Equal-weight or weighted linear melt (2+ models)
+python melt_lychee.py model_a.lychee model_b.lychee -o melted.lychee
+python melt_lychee.py model_a.lychee model_b.lychee -w 0.7 0.3 -o melted.lychee
+python melt_lychee.py model_a.lychee:0.7 model_b.lychee:0.3 -o melted.lychee
+
+# SLERP interpolation between 2 models (t=0 -> first model, t=1 -> second model)
+python melt_lychee.py model_a.lychee model_b.lychee -m slerp --t 0.35 -o slerp.lychee
+
+# TIES / DARE-TIES merge of multiple fine-tunes onto a shared base model
+python melt_lychee.py ft1.lychee ft2.lychee ft3.lychee --base base.lychee -m ties --density 0.5 -o ties.lychee
+
+# Re-quantize the melted output with a specific compression profile (default: preserve)
+python melt_lychee.py model_a.lychee model_b.lychee -o melted_ultra.lychee --profile ultra
+```
+
+Or programmatically in Python:
+```python
+from melt_lychee import melt_lychee
+
+melt_lychee(
+    inputs=["model_a.lychee", "model_b.lychee"],
+    weights=[0.7, 0.3],
+    output_path="melted.lychee",
+    method="linear",
+    profile="preserve",  # or "extreme", "ultra", "balanced", "quality", "q8", "fp16"
+)
+```
+
+### 3. Talk to a `.lychee` model in Python
 
 ```python
 from lychee import LycheeModel
@@ -68,7 +101,7 @@ Or use the interactive CLI:
 python -m lychee.cli chat model.lychee
 ```
 
-### 3. Load & Talk to `.lychee` in a Web Page (WebGPU + WASM SIMD128)
+### 4. Load & Talk to `.lychee` in a Web Page (WebGPU + WASM SIMD128)
 
 #### Via jsDelivr CDN (zero build step, works in any HTML page)
 
@@ -148,7 +181,7 @@ await LycheeModel.clearCache();
 
 Open [`web/index.html`](web/index.html) via any static HTTP server (e.g. `python -m http.server 8000`) to drag-and-drop or load any `.lychee` file and chat on desktop or mobile!
 
-### 4. Rebuild WebAssembly Runtime (Rust)
+### 5. Rebuild WebAssembly Runtime (Rust)
 
 ```bash
 cd wasm
