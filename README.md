@@ -78,10 +78,8 @@ python -m lychee.cli chat model.lychee
 <body>
   <pre id="out"></pre>
   <script type="module">
-    // From npm via jsDelivr:
-    import { LycheeModel } from "https://cdn.jsdelivr.net/npm/lychee-ai@0.1.0/lychee.js";
-    // Or directly from a GitHub repo via jsDelivr:
-    // import { LycheeModel } from "https://cdn.jsdelivr.net/gh/<USER>/<REPO>@main/js/lychee.js";
+    // From github
+    import { LycheeModel } from "https://cdn.jsdelivr.net/gh/inexplicabilis/lychee@main/js/lychee.js";
 
     // Automatically uses WebGPU (GPU compute) -> WASM SIMD128 Web Worker fallback
     // URL weights are automatically cached on disk (OPFS / IndexedDB) for instant reloads!
