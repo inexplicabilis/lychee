@@ -1,0 +1,1 @@
+C:\Users\Robert\Desktop\lychee\wasm\target\wasm32-unknown-unknown\release\lychee_wasm.wasm: C:\Users\Robert\Desktop\lychee\wasm\src\json.rs C:\Users\Robert\Desktop\lychee\wasm\src\lib.rs C:\Users\Robert\Desktop\lychee\wasm\src\model.rs C:\Users\Robert\Desktop\lychee\wasm\src\quant.rs

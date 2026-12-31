@@ -1,0 +1,21 @@
+{
+  "name": "lychee-ai",
+  "version": "0.1.0",
+  "description": "Ultra-compact .lychee AI model WebAssembly & JavaScript runtime (Dense, MoE, Mamba/SSM, Hybrid)",
+  "type": "module",
+  "main": "./lychee.js",
+  "types": "./lychee.d.ts",
+  "files": [
+    "lychee.js",
+    "lychee_webgpu.js",
+    "lychee_worker.js",
+    "lychee_wasm.wasm",
+    "lychee.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "import": "./lychee.js",
+      "types": "./lychee.d.ts"
+    }
+  }
+}

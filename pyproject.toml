@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lychee-ai"
+version = "0.1.0"
+description = "Ultra-compact, intelligence-preserving .lychee AI model format, converters, and Python/WebAssembly runtimes"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "safetensors>=0.4",
+    "gguf>=0.10",
+]
+
+[project.scripts]
+lychee = "lychee.cli:main"
+hf-to-lychee = "hf_to_lychee:main"
+gguf-to-lychee = "gguf_to_lychee:main"
+
+[tool.setuptools.packages.find]
+include = ["lychee*"]
